@@ -28,7 +28,7 @@ Other features:
 - Massively scalable, thanks to:
   - Only using in-memory databases, along with eventually consistent cluster synchronization
   - Erlang/OTP, the platform RIG is built on.
-- Towards front-ends, support Server-Sent Events (SSE), WebSocket and HTTP long-polling
+- Towards front-ends, supports Server-Sent Events (SSE), WebSocket and HTTP long-polling
   connections.
 - Supports privileged users that are able to subscribe to messages of other users.
 - Supports JWT signature verification for APIs that need authentication with blacklisting for immediate invalidation of tokens.

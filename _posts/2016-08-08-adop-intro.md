@@ -13,7 +13,7 @@ The [DevOps Platform (aka ADOP)](http://accenture.github.io/adop-docker-compose/
 - Platform extensions--to add more tools
 - Cartridges--to load into the platform example code and automation jobs for a particular application.
 
-For evaluation purposes the whole platform can be run on one machine using this [quickstart script](http://accenture.github.io/adop-docker-compose/docs/quickstart/), or you can jump straight to running an instance in a multi-availabilty zone Docker Swarm using this [Cloud Formation script](https://github.com/Accenture/adop-docker-compose/tree/master/provision/aws/swarm).
+For evaluation purposes the whole platform can be run on one machine using this [quickstart script](http://accenture.github.io/adop-docker-compose/docs/quickstart/), or you can jump straight to running an instance in a multi-availability zone Docker Swarm using this [Cloud Formation script](https://github.com/Accenture/adop-docker-compose/tree/master/provision/aws/swarm).
 
 Within 30 minutes anyone using ADOP can:
 
