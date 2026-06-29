@@ -22,7 +22,7 @@ I like to describe KX.AS.CODE as follows.
 
 >KX.AS.CODE is a dynamic fully configurable and customizable `local cloud like` `Kubernetes environment` with a number of functionalities you would expect to see when managing a `Kubernetes cluster` in the `cloud`, including an `ingress controller`, `local and network storage services`, `load-balancer`, `domain services`, `identity management`, `secrets management`, a `certificate authority`... and the best bit, you can launch it very quickly from our Jenkins based configurator and launcher. See the [Quick Start Guide](https://accenture.github.io/kx.as.code/Quick-Start-Guide/)!
 >
->Once the base services are up, KX.AS.CODE has a built in `App Store` for quickly installing additional solutions on top of the base outlined above, such as `Gitlab`, `Grafana`, `InfluxDB`, `SonarQube`, `NeuVector`, `IntelliJ IDEA`, `MSSQLServer`... and many many more!
+>Once the base services are up, KX.AS.CODE has a built-in `App Store` for quickly installing additional solutions on top of the base outlined above, such as `Gitlab`, `Grafana`, `InfluxDB`, `SonarQube`, `NeuVector`, `IntelliJ IDEA`, `MSSQLServer`... and many many more!
 >
 >As a bonus, you also get a `desktop` for easily accessing and managing deployed applications. The desktop makes things easier, but if you prefer, you can also deploy KX.AS.CODE without it.
 
@@ -70,7 +70,7 @@ This is the home of KX.AS.CODE from where you can launch the deployed applicatio
 
 ### KX.AS.CODE installed applications, as selected in the KX.AS.CODE Launcher
 
-The applications folder show the icons of the applications that have been installed so far and are available to launch. Use `GoPoass` to get the password for accessing the application.
+The applications folder show the icons of the applications that have been installed so far and are available to launch. Use `GoPass` to get the password for accessing the application.
 
 ![](/img/posts/introducing-kx-as-code/kx.as.code_applications.png)
 
