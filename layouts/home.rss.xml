@@ -1,0 +1,22 @@
+{{- /* /feed.xml: the archived blog posts (the address is kept from the Jekyll site). */ -}}
+{{- $posts := (site.GetPage "/archive/blog").RegularPages.ByDate.Reverse -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ site.Title }}: Blog Archive</title>
+    <link>{{ (site.GetPage "/archive/blog").Permalink }}</link>
+    <description>Archived posts from Accenture's open source community, 2016–2022. No longer updated.</description>
+    <language>{{ site.Language.Locale }}</language>
+    {{- with $posts }}<lastBuildDate>{{ (index . 0).Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</lastBuildDate>{{ end }}
+    <atom:link href="{{ .Permalink }}" rel="self" type="application/rss+xml"/>
+    {{- range $posts }}
+    <item>
+      <title>{{ .Title }}</title>
+      <link>{{ .Permalink }}</link>
+      <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>
+      <guid isPermaLink="true">{{ .Permalink }}</guid>
+      <description>{{ .Summary | plainify | transform.XMLEscape }}</description>
+    </item>
+    {{- end }}
+  </channel>
+</rss>

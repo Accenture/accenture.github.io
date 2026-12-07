@@ -1,0 +1,91 @@
+# Build the Hugo site and deploy it to GitHub Pages.
+# Requires: repo Settings > Pages > Source = "GitHub Actions".
+name: Build and deploy site
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 1 1 *"   # yearly rebuild on 1 January so the footer © year stays current
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  HUGO_VERSION: 0.166.0   # keep in sync with .devcontainer/devcontainer.json
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Hugo (extended)
+        run: |
+          curl -fsSL -o "${{ runner.temp }}/hugo.deb" \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+          sudo dpkg -i "${{ runner.temp }}/hugo.deb"
+          hugo version
+
+      - name: Configure Pages
+        id: pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v6
+
+      - name: Build
+        env:
+          HUGO_ENVIRONMENT: production
+          TZ: Europe/Helsinki
+        run: |
+          hugo --gc --minify --panicOnWarning \
+            --baseURL "${{ steps.pages.outputs.base_url || 'https://accenture.github.io' }}/"
+
+      - name: Upload artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./public
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+      contents: write   # to create the deployment tag
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
+
+      # Every successful live deployment gets an annotated tag on the deployed commit,
+      # e.g. deploy-20261207-153012 (UTC). Only runs if the deploy step succeeded.
+      - name: Tag the deployed commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+          TRIGGER: ${{ github.event_name }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          tag="deploy-$(date -u +%Y%m%d-%H%M%S)"
+          pr=$(gh api "repos/$REPO/commits/$SHA/pulls" --jq '.[0].number // empty' 2>/dev/null || true)
+          message="Deployed ${SHA:0:7} to ${PAGE_URL}
+          Trigger: ${TRIGGER}${pr:+ (PR #$pr)}
+          Workflow run: ${RUN_URL}"
+          tag_sha=$(gh api "repos/$REPO/git/tags" \
+            -f tag="$tag" -f message="$message" -f object="$SHA" -f type=commit --jq .sha)
+          gh api "repos/$REPO/git/refs" -f ref="refs/tags/$tag" -f sha="$tag_sha" >/dev/null
+          echo "Tagged $SHA as $tag" | tee -a "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,18 @@
+{{- /* /archive/ landing page: intro plus one block per archived area (front matter `blocks`). */ -}}
+{{ define "main" }}
+<div class="container">
+  <header class="prose">
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+  </header>
+  <div class="archive-blocks">
+    {{ range .Params.blocks }}
+    <section class="archive-block">
+      <h2>{{ .title }}</h2>
+      <p>{{ .text }}</p>
+      <p><a class="button" href="{{ .url | relURL }}">{{ .button }}</a></p>
+    </section>
+    {{ end }}
+  </div>
+</div>
+{{ end }}

@@ -1,0 +1,81 @@
+# Categories
+  - slug: lightweightarchitectures
+    name: Lightweight Architectures
+
+  - slug: devops
+    name: DevOps
+
+  - slug: microservices
+    name: Microservices
+
+  - slug: general
+    name: General
+
+  - slug: docker
+    name: Docker
+
+  - slug: kubernetes
+    name: Kubernetes
+
+  - slug: containers
+    name: Containers
+
+  - slug: html5
+    name: HTML5
+
+  - slug: mobility
+    name: Mobility
+
+  - slug: alexa
+    name: Alexa
+
+  - slug: rig
+    name: RIG
+  
+  - slug: elixir
+    name: Elixir
+
+  - slug: puppet
+    name: Puppet
+
+  - slug: bdd
+    name: Behavior-Driven Development
+
+  - slug: testautomation
+    name: Test Automation
+  
+  - slug: java
+    name: Java
+
+  - slug: hl_fabric
+    name: Hyperledger Fabric
+
+  - slug: blockchain
+    name: Blockchain
+
+  - slug: salesforce
+    name: Salesforce
+
+  - slug: sfdx
+    name: Salesforce DX
+    
+  - slug: selenium
+    name: Selenium
+    
+  - slug: cucumber
+    name: Cucumber
+    
+  - slug: testng
+    name: TestNG
+    
+  - slug: opensource
+    name: Open-source
+
+  - slug: replication
+    name: Replication
+
+  - slug: persistence
+    name: Persistence
+    
+  - slug: instrumentation
+    name: Instrumentation

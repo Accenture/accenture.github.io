@@ -1,0 +1,4 @@
+{{- /* Primary button from the page's `button` front matter (text, url). Usage: {{< button >}} */ -}}
+{{- with .Page.Params.button }}
+<p><a class="button" href="{{ .url | relURL }}">{{ .text }}</a></p>
+{{- end }}

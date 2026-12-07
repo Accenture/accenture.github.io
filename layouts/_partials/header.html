@@ -1,0 +1,25 @@
+{{- /* Text-only navigation: the Accenture logo is part of every banner image. */ -}}
+<header class="site-header">
+  <nav class="nav container" aria-label="Main">
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show menu">
+    <label for="nav-toggle" class="nav-toggle-label">Menu</label>
+    <ul class="nav-list">
+      {{- $current := . }}
+      {{- range site.Menus.main }}
+        {{- $active := false }}
+        {{- with .Page }}
+          {{- $active = or ($current.Eq .) (and (not .IsHome) ($current.IsDescendant .)) }}
+          {{- /* Category pages live outside the archive section in Hugo's tree but belong to it. */}}
+          {{- if and (eq .Path "/archive") $current.Params.archived }}{{ $active = true }}{{ end }}
+        {{- end }}
+        <li>
+          {{- if .Page }}
+          <a href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
+          {{- else }}
+          <a href="{{ .URL }}" rel="noopener">{{ .Name }}</a>
+          {{- end }}
+        </li>
+      {{- end }}
+    </ul>
+  </nav>
+</header>

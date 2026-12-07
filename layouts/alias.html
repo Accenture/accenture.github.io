@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>{{ .Permalink }}</title>
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  {{- /* Old category links were /blog/categories/?c=<slug>; forward those to the matching term page. */}}
+  <script>
+    (function () {
+      var c = new URLSearchParams(location.search).get("c");
+      if (c && /^[a-z0-9_-]+$/i.test(c) && {{ .Permalink }}.indexOf("/categories/") !== -1) {
+        location.replace({{ .Permalink }} + c.toLowerCase() + "/");
+      }
+    })();
+  </script>
+  <meta http-equiv="refresh" content="0; url={{ .Permalink }}">
+</head>
+<body><p>This page has moved to <a href="{{ .Permalink }}">{{ .Permalink }}</a>.</p></body>
+</html>

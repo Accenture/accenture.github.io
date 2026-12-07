@@ -1,0 +1,63 @@
+# Technology Inclusivity guidebook table, rendered on /inclusivity/.
+# Each category holds groups of terms that share one explanation.
+- category: Race, Ethnicity & National Origin
+  groups:
+    - explanation: >-
+        Using the terms “master/slave” in technology inappropriately normalizes and minimizes
+        the magnitude of slavery and its effects on history.
+      terms:
+        - term: Master
+          replacements: [Primary, Client, Source, Leader]
+        - term: Slave
+          replacements: [Secondary, Replica, Follower]
+    - explanation: >-
+        The term “blacklist” was first used in the early 1600s to describe a list of those who were
+        under suspicion and thus not to be trusted, whereas “whitelist” referred to those considered
+        acceptable. Accenture does not want to promote an association of “black” with negative, or of
+        “white” with positive.
+      terms:
+        - term: Blacklist
+          replacements: [Deny list, Block list]
+        - term: Whitelist
+          replacements: [Allow list, Approved list]
+    - explanation: >-
+        Referring to “native” vs. “non-native” to describe technology platforms carries overtones
+        that minimize the impact of colonialism on Indigenous peoples.
+      terms:
+        - term: Native
+          replacements: [Original, Core feature]
+        - term: Non-native
+          replacements: [Non-original, Non-core feature]
+
+- category: Gender & Sexuality
+  groups:
+    - explanation: >-
+        When readers see the words “man” or “he,” they often picture males only. Use of male
+        terminology subtly suggests that only males can perform certain work or hold certain jobs.
+        Gender-neutral terms include the whole audience, so terms such as “business executive”
+        instead of “businessman,” or, informally, “folks” instead of “guys,” are preferable.
+      terms:
+        - term: Man-hours / days
+          replacements: [Work-hours / days, Business-hours / days]
+
+- category: Ability Status & (Dis)abilities
+  groups:
+    - explanation: >-
+        We put our people at the center. Linking ability status to inferior or problematic work
+        implies that people with mental illness are inferior or wrong.
+      terms:
+        - term: Sanity check · Insanity check
+          replacements: [Confidence check, Quality check, Rationality check]
+        - term: Dummy variables
+          replacements: [Indicator variables]
+
+- category: Violence
+  groups:
+    - explanation: >-
+        Words linked to violence can normalize aggression and cause discomfort, and calmer
+        alternatives communicate the same meaning.
+      terms:
+        - term: STONITH (a cluster term for forcing a faulty node offline) · Kill · Hit
+          replacements: [Conclude, Cease, Discontinue]
+        - term: One throat to choke
+          replacements: [Single point of contact, Primary contact]

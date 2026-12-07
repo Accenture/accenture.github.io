@@ -1,0 +1,5 @@
+{{- /* Display name for a category slug, from data/categories.yaml. Context: the slug or term name. */ -}}
+{{- $slug := . | lower -}}
+{{- $name := $slug -}}
+{{- range hugo.Data.categories }}{{ if eq (lower .slug) $slug }}{{ $name = .name }}{{ end }}{{ end -}}
+{{- return $name -}}

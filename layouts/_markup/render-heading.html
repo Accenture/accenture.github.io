@@ -1,0 +1,6 @@
+{{- /* Archived posts that use "# " for sections are demoted one level, so the post title stays the only <h1>. */ -}}
+{{- $level := .Level }}
+{{- if and (eq .Page.Layout "post") (findRE `(?m)^(# |=+[ \t]*$)` .Page.RawContent 1) }}
+  {{- $level = cond (lt .Level 6) (add .Level 1) 6 }}
+{{- end -}}
+<h{{ $level }} id="{{ .Anchor }}"{{ range $k, $v := .Attributes }}{{ if ne $k "id" }} {{ $k }}="{{ $v }}"{{ end }}{{ end }}>{{ .Text }}</h{{ $level }}>

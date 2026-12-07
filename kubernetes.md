@@ -1,4 +1,0 @@
----
-layout: kubernetes
-permalink: /kubernetes
----

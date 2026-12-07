@@ -1,0 +1,16 @@
+{{- /* All categories that have posts, alphabetical by display name. Highlights the current term. */ -}}
+{{- $current := "" }}
+{{- if eq .Kind "term" }}{{ $current = .Data.Term }}{{ end }}
+{{- $terms := slice }}
+{{- range site.Taxonomies.categories }}
+  {{- $terms = $terms | append (dict "name" (partial "category-name.html" .Page.Data.Term) "page" .Page "count" .Count) }}
+{{- end }}
+{{- with $terms }}
+<nav class="tags" aria-label="Categories">
+  <ul>
+    {{- range sort . "name" }}
+    <li><a href="{{ .page.RelPermalink }}"{{ if eq .page.Data.Term $current }} aria-current="page"{{ end }}>{{ .name }} <span class="count">{{ .count }}</span></a></li>
+    {{- end }}
+  </ul>
+</nav>
+{{- end }}

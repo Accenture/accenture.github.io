@@ -1,0 +1,78 @@
+baseURL = "https://accenture.github.io/"
+title = "Accenture Open Source"
+locale = "en-US"
+timeZone = "Europe/Helsinki"
+enableRobotsTXT = true
+
+# Refresh/ holds the design brief and raw image originals: never build or publish it.
+ignoreFiles = ["^Refresh/"]
+
+[params]
+  description = "Open source moves technology forward. Accenture has contributed open source software and worked alongside developer communities for more than 25 years."
+  githubOrg = "https://github.com/accenture"
+  contactPage = "/contact/"
+
+[pagination]
+  pagerSize = 5
+  path = "page"
+
+[taxonomies]
+  category = "categories"
+
+# Archived blog: category index and term pages live under /archive/blog/.
+# Post URLs are NOT set here: every post carries an explicit `url` that matches
+# the original Jekyll permalink (/blog/YYYY/MM/DD/<slug>.html). Never change those.
+[permalinks]
+  [permalinks.taxonomy]
+    categories = "/archive/blog/categories/"
+  [permalinks.term]
+    categories = "/archive/blog/categories/:slug/"
+
+[outputFormats.RSS]
+  baseName = "feed"   # keeps the old /feed.xml address
+
+[outputs]
+  home = ["html", "rss"]
+  section = ["html"]
+  taxonomy = ["html"]
+  term = ["html"]
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true   # archived posts contain raw HTML
+  [markup.goldmark.parser.attribute]
+    block = true
+  [markup.highlight]
+    noClasses = true
+    style = "github"
+    guessSyntax = false
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+
+# Top navigation, in the order set by the Refresh brief.
+[menus]
+  [[menus.main]]
+    name = "About"
+    pageRef = "/"
+    weight = 10
+  [[menus.main]]
+    name = "Projects"
+    pageRef = "/projects"
+    weight = 20
+  [[menus.main]]
+    name = "Technology Inclusivity"
+    pageRef = "/inclusivity"
+    weight = 30
+  [[menus.main]]
+    name = "Archive"
+    pageRef = "/archive"
+    weight = 40
+  [[menus.main]]
+    name = "Contact"
+    pageRef = "/contact"
+    weight = 50
+  [[menus.main]]
+    name = "GitHub"
+    url = "https://github.com/accenture"
+    weight = 60

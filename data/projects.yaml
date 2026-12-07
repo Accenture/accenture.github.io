@@ -1,0 +1,36 @@
+# Projects featured on /projects/, in display order.
+
+- slug: rig
+  title: Reactive Interaction Gateway
+  description: The missing link between backend and frontend -- stop polling and go real-time!
+  logo: /img/project/rig.png
+  github: https://github.com/Accenture/reactive-interaction-gateway
+  website: https://accenture.github.io/reactive-interaction-gateway/
+
+- slug: ampligraph
+  title: AmpliGraph
+  description: Python library for Representation Learning on Knowledge Graphs
+  logo: /img/project/ampligraph_logo_transparent.png
+  github: https://github.com/Accenture/AmpliGraph
+  website: https://docs.ampligraph.org/
+
+- slug: adop
+  title: Accenture DevOps Platform
+  description: ADOP is a tools environment for continuously testing, releasing and maintaining applications
+  logo: /img/project/acn_placeholder_logo.svg
+  github: https://github.com/Accenture/adop-docker-compose
+  website: https://accenture.github.io/adop-docker-compose/
+
+- slug: cacti
+  title: Hyperledger Cacti
+  description: A pluggable, enterprise-grade framework to transact on multiple distributed ledgers without another competing blockchain
+  logo: /img/project/hyperledger-cacti.png
+  github: https://github.com/hyperledger-cacti/cacti
+  website: https://hyperledger-cacti.github.io/cacti/
+
+- slug: bevel
+  title: Hyperledger Bevel
+  description: Automation framework to consistently deploy production-ready DLT platform on existing Kubernetes clusters
+  logo: /img/project/hyperledger-bevel.png
+  github: https://github.com/hyperledger-bevel/bevel
+  website: https://hyperledger-bevel.readthedocs.io/en/latest/
