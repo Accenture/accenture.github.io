@@ -1,0 +1,23 @@
+{{- /* Banner images come from assets/images/banners/<name>-lg.jpg and -sm.jpg.
+       Pages pick one with the `banner` front matter param. The logo is baked into the image. */ -}}
+{{- with .Params.banner }}
+  {{- $lg := resources.Get (printf "images/banners/%s-lg.jpg" .) }}
+  {{- $sm := resources.Get (printf "images/banners/%s-sm.jpg" .) }}
+  {{- if and $lg $sm }}
+    {{- $lg2400 := $lg.Resize "2400x webp q75" }}
+    {{- $lg1600 := $lg.Resize "1600x webp q75" }}
+    {{- $lg1200 := $lg.Resize "1200x webp q75" }}
+    {{- $smWebp := $sm.Resize "900x webp q75" }}
+<div class="banner banner-{{ . }}">
+  <picture>
+    <source media="(min-width: 640px)" type="image/webp"
+            srcset="{{ $lg1200.RelPermalink }} 1200w, {{ $lg1600.RelPermalink }} 1600w, {{ $lg2400.RelPermalink }} 2400w"
+            sizes="100vw">
+    <source type="image/webp" srcset="{{ $smWebp.RelPermalink }}">
+    <img src="{{ $sm.RelPermalink }}" width="{{ $sm.Width }}" height="{{ $sm.Height }}" alt="Accenture" fetchpriority="high">
+  </picture>
+</div>
+  {{- else }}
+    {{- errorf "banner %q: missing %s-lg.jpg or %s-sm.jpg in assets/images/banners/" . . . }}
+  {{- end }}
+{{- end }}

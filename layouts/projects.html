@@ -1,0 +1,21 @@
+{{ define "main" }}
+<div class="container">
+  <header class="prose">
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+  </header>
+  <ul class="cards">
+    {{ range hugo.Data.projects }}
+    <li class="card" id="{{ .slug }}">
+      <div class="card-logo"><img src="{{ .logo | relURL }}" alt="" loading="lazy"></div>
+      <h2 class="card-title">{{ .title }}</h2>
+      <p>{{ .description }}</p>
+      <p class="card-links">
+        {{ with .github }}<a href="{{ . }}" rel="noopener">GitHub repository</a>{{ end }}
+        {{ with .website }}<a href="{{ . }}" rel="noopener">Website</a>{{ end }}
+      </p>
+    </li>
+    {{ end }}
+  </ul>
+</div>
+{{ end }}

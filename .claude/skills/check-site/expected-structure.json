@@ -1,0 +1,215 @@
+{
+  "_comment": "Intended structure of accenture.github.io, checked by scripts/check_site.py. Human-readable version: docs/site-structure.md and docs/pages.md. Change both together, and only when the intended structure really changes.",
+  "nav": [
+    {
+      "label": "About",
+      "href": "/"
+    },
+    {
+      "label": "Projects",
+      "href": "/projects/"
+    },
+    {
+      "label": "Technology Inclusivity",
+      "href": "/inclusivity/"
+    },
+    {
+      "label": "Archive",
+      "href": "/archive/"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/"
+    },
+    {
+      "label": "GitHub",
+      "href": "https://github.com/accenture"
+    }
+  ],
+  "pages": [
+    {
+      "url": "/",
+      "h1": "We believe in the power of open source",
+      "banner": "about-hero",
+      "archived": false,
+      "must_link": [
+        "/projects/",
+        "https://www.accenture.com/"
+      ],
+      "must_contain": [
+        "About Accenture",
+        "Explore our projects"
+      ]
+    },
+    {
+      "url": "/projects/",
+      "h1": "Projects",
+      "banner": "other-pages-banner",
+      "archived": false
+    },
+    {
+      "url": "/inclusivity/",
+      "h1": "Technology Inclusivity Language Guidebook",
+      "banner": "other-pages-banner",
+      "archived": false,
+      "must_link": [
+        "mailto:Technology_ProjectElevate@accenture.com"
+      ]
+    },
+    {
+      "url": "/archive/",
+      "h1": "Archive",
+      "banner": "archive-banner",
+      "archived": false,
+      "must_link": [
+        "/archive/blog/",
+        "/archive/conferences/",
+        "/archive/authors/"
+      ],
+      "must_contain": [
+        "Browse the blog archive",
+        "View past conferences",
+        "Meet the authors"
+      ]
+    },
+    {
+      "url": "/archive/blog/",
+      "h1": "Blog Archive",
+      "banner": "archive-banner",
+      "archived": true
+    },
+    {
+      "url": "/archive/conferences/",
+      "h1": "Past Conferences",
+      "banner": "archive-banner",
+      "archived": true
+    },
+    {
+      "url": "/archive/authors/",
+      "h1": "Authors",
+      "banner": "archive-banner",
+      "archived": true
+    },
+    {
+      "url": "/archive/blog/categories/",
+      "h1": "Categories",
+      "banner": "archive-banner",
+      "archived": true
+    },
+    {
+      "url": "/contact/",
+      "h1": "Contact",
+      "banner": "other-pages-banner",
+      "archived": false,
+      "must_link": [
+        "mailto:oscar.renalias@accenture.com",
+        "/projects/"
+      ]
+    }
+  ],
+  "posts": {
+    "urls": [
+      "/blog/2016/04/08/generator-mario-announcement.html",
+      "/blog/2016/04/14/the-lightweight-docker-runtime.html",
+      "/blog/2016/05/09/trying-out-kubernetes-1-2.html",
+      "/blog/2016/05/31/cordova-best-practices.html",
+      "/blog/2016/06/15/SmartOpenSpaces.html",
+      "/blog/2016/08/08/adop-intro.html",
+      "/blog/2016/10/06/spring-security-azure-ad.html",
+      "/blog/2016/10/28/smart-java-docker-containers.html",
+      "/blog/2016/11/18/alexia-framework.html",
+      "/blog/2017/04/04/reactlearnings.html",
+      "/blog/2017/09/13/kubernetes-kcsp-cncf.html",
+      "/blog/2017/11/09/introducing-rig.html",
+      "/blog/2018/11/13/introducing_hiera_aws_sm.html",
+      "/blog/2019/01/20/rig-2.0.html",
+      "/blog/2019/03/18/introducing-bdd-for-all.html",
+      "/blog/2019/04/04/waterfall-config-announcement.html",
+      "/blog/2019/06/25/hl-fabric-meets-kubernetes.html",
+      "/blog/2019/06/27/sfpowerkit.html",
+      "/blog/2020/03/04/testautomation_atom.html",
+      "/blog/2020/04/19/pojo_replication_and_persistence.html",
+      "/blog/2021/03/10/docker-behind-the-scenes.html",
+      "/blog/2021/03/18/docker-components-and-oci.html",
+      "/blog/2021/03/25/docker-and-the-container-ecosystem.html",
+      "/blog/2022/10/10/introducing-kx-as-code.html"
+    ],
+    "banner": "archive-banner",
+    "archived": true
+  },
+  "generated_page_prefixes": [
+    "/archive/blog/categories/",
+    "/archive/blog/page/"
+  ],
+  "redirects": {
+    "/blog/": "/archive/blog/",
+    "/blog/page2/": "/archive/blog/",
+    "/blog/page3/": "/archive/blog/",
+    "/blog/page4/": "/archive/blog/",
+    "/blog/page5/": "/archive/blog/",
+    "/blog/categories/": "/archive/blog/categories/",
+    "/conferences/": "/archive/conferences/",
+    "/contributors/": "/archive/authors/"
+  },
+  "removed": [
+    "/kubernetes",
+    "/kubernetes/"
+  ],
+  "footer": {
+    "must_contain": [
+      "Browse more of our work or follow along on",
+      "Questions?",
+      "Get in touch",
+      "Accenture. All Rights Reserved."
+    ],
+    "must_link": [
+      "https://github.com/accenture",
+      "/contact/"
+    ],
+    "must_not_contain": [
+      "Proudly published",
+      "twitter.com",
+      "x.com/",
+      "facebook.com",
+      "linkedin.com"
+    ]
+  },
+  "forbidden_in_html": [
+    "google-analytics.com",
+    "googletagmanager.com",
+    "disqus.com",
+    "jquery",
+    "bootstrap"
+  ],
+  "same_domain_other_repos": [
+    "/reactive-interaction-gateway",
+    "/adop-docker-compose"
+  ],
+  "feed": {
+    "path": "/feed.xml"
+  },
+  "brand": {
+    "purple": "#a100ff",
+    "first_font": "Graphik"
+  },
+  "max_output_file_bytes": 2000000,
+  "forbidden_output_names": [
+    "anemone",
+    "archi.jpg",
+    "people.jpg",
+    ".docx",
+    ".pdf"
+  ],
+  "known_broken_links": {
+    "_comment": "Links that were already broken before the 2026 migration, in frozen archive posts. Reported as warnings, not failures. Don't add new entries to hide new breakage.",
+    "/blog/2022/10/10/introducing-kx-as-code.html": {
+      "links": [
+        "/kx.as.code/",
+        "/kx.as.code/Overview/Use-Case-Example/",
+        "/kx.as.code/Quick-Start-Guide/",
+        "Deployment/Manual-Provisioning/#installation-groups"
+      ],
+      "reason": "The kx.as.code docs site is offline and the Accenture/kx.as.code repo is private (checked 2026-12-07)."
+    }
+  }
+}

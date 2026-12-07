@@ -1,0 +1,21 @@
+{{ define "main" }}
+<div class="container">
+  <header class="prose">
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+  </header>
+  <ul class="conferences">
+    {{ range hugo.Data.conferences }}
+    <li class="conference">
+      <div class="conference-logo"><img src="{{ .logo | relURL }}" alt="" loading="lazy"></div>
+      <div>
+        <h2>{{ with .website }}<a href="{{ . }}" rel="noopener">{{ end }}{{ .title }}{{ if .website }}</a>{{ end }}</h2>
+        <p class="meta">{{ .location }}{{ with .date }} · {{ . }}{{ end }}</p>
+        {{ with .tagline }}<p>{{ . }}</p>{{ end }}
+        {{ with .video }}<p><a href="{{ . }}" rel="noopener">Watch the video</a></p>{{ end }}
+      </div>
+    </li>
+    {{ end }}
+  </ul>
+</div>
+{{ end }}

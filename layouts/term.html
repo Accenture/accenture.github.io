@@ -1,0 +1,10 @@
+{{ define "main" }}
+<div class="container">
+  <header class="prose">
+    <p class="meta"><a href="{{ "/archive/blog/" | relURL }}">Blog Archive</a> · Category</p>
+    <h1>{{ partial "category-name.html" .Data.Term }}</h1>
+  </header>
+  {{ partial "category-list.html" . }}
+  {{ partial "post-list.html" .Pages.ByDate.Reverse }}
+</div>
+{{ end }}

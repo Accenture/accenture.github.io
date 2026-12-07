@@ -1,0 +1,9 @@
+{{ define "main" }}
+<div class="container">
+  <header class="prose">
+    <h1>Categories</h1>
+    <p>Archived blog posts by category. <a href="{{ "/archive/blog/" | relURL }}">Back to the blog archive</a>.</p>
+  </header>
+  {{ partial "category-list.html" . }}
+</div>
+{{ end }}

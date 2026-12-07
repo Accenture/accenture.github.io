@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale | default "en" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{- $name := .LinkTitle }}
+  {{- if eq .Kind "term" }}{{ $name = printf "%s: Blog Archive" (partial "category-name.html" .Data.Term) }}{{ end }}
+  {{- $title := cond .IsHome site.Title (printf "%s | %s" $name site.Title) }}
+  <title>{{ $title }}</title>
+  {{- $desc := .Description | default .Summary | default site.Params.description | plainify | truncate 160 }}
+  <meta name="description" content="{{ $desc }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:type" content="{{ cond (eq .Layout "post") "article" "website" }}">
+  {{- with resources.Get (printf "images/banners/%s-lg.jpg" (.Params.banner | default "other-pages-banner")) }}
+  <meta property="og:image" content="{{ (.Resize "1200x jpg q80").Permalink }}">
+  {{- end }}
+  {{- with site.Home.OutputFormats.Get "rss" }}
+  <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}: Blog Archive" href="{{ .Permalink }}">
+  {{- end }}
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon-32.png" | relURL }}">
+  <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
+  {{- $css := resources.Get "css/main.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  {{ partial "header.html" . }}
+  {{ partial "banner.html" . }}
+  <main id="main" class="main">
+    {{ if .Params.archived }}{{ partial "archived-notice.html" . }}{{ end }}
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "footer.html" . }}
+</body>
+</html>

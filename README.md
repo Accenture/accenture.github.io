@@ -1,156 +1,61 @@
-# Getting started
+# accenture.github.io
 
-1. Clone this repository
-2. [Install Ruby and Jekyll](#installing-jekyll)
-3. [Write some Markdown-formatted content and save it as ```<file>.md``` in the ```blog/_drafts``` folder](#writing-content)
-4. [Run ```jekyll serve --drafts``` to have a live preview of the content](#testing-content)
+Source for [accenture.github.io](https://accenture.github.io/), the front door to Accenture's open source work on GitHub.
 
-Also have a look at the following for more information:
+The site is built with [Hugo](https://gohugo.io/) (extended edition) and deployed to GitHub Pages by GitHub Actions on every push to `master`.
 
-- [Formatting content](#formatting-content)
-- [Working with drafts](#working-with-drafts)
-- [Are you a new contributor? Add yourself a bio, picture and links to your social sites!](#adding-new-contributors)
-- [Using New categories? Add a slug!](#adding-new-categories)
+## Run it locally
 
-## Installing Jekyll
-
-Jekyll can be run locally so that we can easily preview how our content is going to look like before it is published.
-
-First, install Ruby if not available in your system.
-
-Second, install the Ruby gems needed by Jekyll
+Install Hugo extended, version 0.166.0 or later (`brew install hugo` on macOS, or see the [Hugo install guide](https://gohugo.io/installation/)), then:
 
 ```bash
-gem install jekyll jekyll-paginate
+hugo server          # live preview at http://localhost:1313/
+hugo --gc --minify   # production build into ./public
 ```
 
-If on MacOs Catalina (10.15) or higher, the required command is as follows:
+No Ruby, Node or other tooling is needed. The repo also includes a dev container (`.devcontainer/`) for Codespaces or VS Code with Hugo preinstalled.
+
+## How the site is organised
+
+| Page | URL | Where to edit |
+|---|---|---|
+| About (home) | `/` | `content/_index.md` |
+| Projects | `/projects/` | `data/projects.yaml` (the list), `content/projects.md` (title, intro) |
+| Technology Inclusivity | `/inclusivity/` | `content/inclusivity.md` (intro), `data/inclusivity.yaml` (table) |
+| Archive landing | `/archive/` | `content/archive/_index.md` |
+| Blog archive | `/archive/blog/` | `content/archive/blog/` (one file per post) |
+| Past conferences | `/archive/conferences/` | `data/conferences.yaml` |
+| Authors | `/archive/authors/` | `data/authors.yaml` |
+| Contact | `/contact/` | `content/contact.md` |
+
+The top navigation is defined in `hugo.toml` (`[menus]`). Templates live in `layouts/`, the stylesheet is `assets/css/main.css`, and the banner images are in `assets/images/banners/`.
+
+## Common changes
+
+### Add or update a featured project
+
+Edit `data/projects.yaml`. Each entry has a `title`, a one-line `description`, a `logo` (put the file in `static/img/project/`), a `github` repository URL and, optionally, a `website`. Projects appear in the order they are listed.
+
+### Fix an author's details
+
+Edit the author's entry in `data/authors.yaml`. Social links must be full URLs (`https://...`). A bare handle will be treated as a path on this site.
+
+### The blog is an archive
+
+The blog (2016–2022) is no longer updated, and every archived page shows a notice saying so. **Do not change the URL of an existing post.** Each post's `url:` front matter keeps its original address (`/blog/YYYY/MM/DD/<slug>.html`) so that inbound links keep working.
+
+## Deployment
+
+`.github/workflows/hugo.yml` builds the site on every pull request and on pushes to `master`, and deploys `master` to GitHub Pages. It also rebuilds every 1 January so the footer year stays current. The repository's Pages source must be set to **GitHub Actions** (Settings → Pages).
+
+Every successful live deployment is tagged on the deployed commit as `deploy-YYYYMMDD-HHMMSS` (UTC). The tag message records the PR (if any) and a link to the workflow run. To see what's live and what was live before:
 
 ```bash
-xcrun gem install jekyll jekyll-paginate
+git fetch --tags
+git tag --list 'deploy-*' --sort=-creatordate | head   # newest first
+git show deploy-20261207-153012                         # details of one deployment
 ```
 
-You may to prefix need _sudo_ to run the command above.
+To roll back, revert the bad change on `master` (preferred). For an emergency, open an earlier deployment's workflow run (linked in its tag message) and choose **Re-run all jobs**: that redeploys that run's commit and tags it again.
 
-For Windows users, make sure that ```gem``` is in your PATH before running it. For OS X and Linux users, you can run the previous command with `sudo` or install the gems locally with
-
-```bash
-gem install --user-install jekyll jekyll-paginate
-```
-
-If installed locally on OS X or Linux and not already done, you have to update your `PATH` to run gem executables directly. The path you have to add to your `PATH` variable depends on your Ruby version but looks something like
-```
-/Users/$(whoami)/.gem/ruby/2.6.0/bin
-```
-
-## Writing content
-
-Add your content to the `_drafts` folder for as long as it's not ready to be published. Save it as ```<file>.md```, do not specify any date while in draft state.
-
-Each must post contain some YAML metadata at the very top:
-
-```yaml
----
-layout: post
-title:  "Some title"
-date:   2015-11-26 08:45:44 +0200
-categories: accenture opensource oss lightweight-architecture
----
-```
-
-## Testing content
-
-To start Jekyll and see your blog, se the following command:
-
-```bash
-jekyll serve
-```
-
-Use the following to serve the blog with draft posts:
-
-```bash
-jekyll serve --drafts
-```
-
-The site will be available at [localhost:4000/blog/](http://localhost:4000/blog/). Jekyll will regenerate the entire site every time a file is changed, so no need to restart the process after each content change - simply reload the page.
-
-# Formatting Content
-
-## Content formatting
-
-Jekyll uses Markdown as the formatting language via the `kramdown` Ruby library. Please find a quick reference guide [here](http://kramdown.gettalong.org/quickref.html).
-
-## Code formatting
-
-In order to have code formatted, use the ```{% highlight %}``` macro:
-
-```
-{% highlight bash %}
-echo "Hello, world!"
-{% endhighlight %}
-```
-
-Code formatting support is provided by the Pygments library, which [supports over 100 languages](http://pygments.org/languages/). Please refer to the documentation for the list of language keys that can be provided to the hightlight macro.
-
-## Content Assets
-
-Blog content that uses images to enhance its message is supported and encouraged. In order to add images to a blog post, create a folder under ``ìmg/posts/```, preferably using a pattern such as ```<post-slug>``` so that it is straightforward to relate image assets to a specific blog post later on.
-
-There are no restrictions to the type and size of image files, but please be conscious about browser support (JPG and PNG are preferred) as well as download size for mobile connections. Assets should be resized and compressed manually at the time of creation of the content, as Jekyll does not support dynamic manipulation of images.
-
-Assets can be referenced from Markdown post content as follows:
-
-```markdown
-![Alt text](/img/posts/<post-slug>/image.jpg)
-```
-
-No need to restart Jekyll when adding new images, as it will automatically detect the new file and copy it accordingly to the right folder.
-
-# Article workflow
-
-All new articles must be handled as drafts by placing files in the ```_drafts``` folder. 
-
-After authors communicate that content is ready, it will be submitted for proof reading.
-
-Once proof read, the site owner (currently oscar.renalias@accenture.com) will publish the content by moving the draft content to the ```_posts``` folder, and update any missing metadata. Do NOT publish content before it is checked and approved.
-
-# Adding new contributors
-
-Each contributor can have his/her own picture, which will be displayed right next to each article authored by the given contributor. Additionally, each contributor can have an own page with a short bio and links to social media profiles.
-
-In order to add a new author:
-
-1. edit file ```_data/authors.yml``` and add a block like the following at the end:
-
-```yaml
-- slug: elizabeth_reed
-  name: Elizabeth Reed
-  bio: >
-    This is a multi-
-    line
-    bio
-  gravatar: 
-  photo: /img/author/elizabeth-reed.jpg
-  twitter: http://twitter.com/megarameno
-  facebook: http://facebook.com/megarameno
-  linkedin: http://linkedin.com/megarameno
-```
-
-Make sure to select a suitable slug, preferably ```<name>-<surname>```, and fill in social media links accordingly. 
-
-2. Add the user's picture to in JPEG or PNG format to folder ```img/authors```. Preferably, name it just like the user's slug
-
-3. Ensure that the ```author``` field in the metadata at the top of the post file refers to the author by his/her slug!
-
-Save your changes, let Jekyll recreate the site and verify the results at [http://127.0.0.1:4000/contributors].
-
-# Adding new categories
-
-New categories must be defined so that they're visible in the Categories page.
-
-In order to define a new category, add the following block to file ```_data/categories.yml```:
-
-```yaml
-  - slug: lightweightarchitectures
-    name: Lightweight Architectures
-```
+Old addresses from the previous Jekyll site (`/blog/`, `/conferences/`, `/contributors`, `/blog/categories/`) redirect to their new locations through Hugo `aliases` in the front matter of the destination pages.

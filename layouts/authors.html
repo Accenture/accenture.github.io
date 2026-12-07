@@ -1,0 +1,37 @@
+{{- /* /archive/authors/: one entry per author in data/authors.yaml, with their posts.
+       Posts link here as /archive/authors/#<slug>. */ -}}
+{{ define "main" }}
+<div class="container">
+  <header class="prose">
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+  </header>
+  {{ $posts := (site.GetPage "/archive/blog").RegularPages.ByDate.Reverse }}
+  <ul class="authors">
+    {{ range hugo.Data.authors }}
+    {{ $slug := .slug }}
+    <li class="author" id="{{ $slug }}">
+      <img class="headshot headshot-lg" src="{{ .photo | default "/img/author/default-user.png" | relURL }}" alt="" loading="lazy" width="120" height="120">
+      <div>
+        <h2>{{ .name }}</h2>
+        {{ with .bio }}<p>{{ . }}</p>{{ end }}
+        {{ $links := slice }}
+        {{ with .github }}{{ $links = $links | append (dict "url" . "label" "GitHub") }}{{ end }}
+        {{ with .linkedin }}{{ $links = $links | append (dict "url" . "label" "LinkedIn") }}{{ end }}
+        {{ with .twitter }}{{ $links = $links | append (dict "url" . "label" "X (Twitter)") }}{{ end }}
+        {{ with .facebook }}{{ $links = $links | append (dict "url" . "label" "Facebook") }}{{ end }}
+        {{ with $links }}
+        <p class="author-links">{{ range . }}<a href="{{ .url }}" rel="noopener">{{ .label }}</a>{{ end }}</p>
+        {{ end }}
+        {{ $mine := where $posts "Params.authors" "intersect" (slice $slug) }}
+        {{ with $mine }}
+        <ul class="author-posts">
+          {{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span class="meta">{{ .Date.Format "2 Jan 2006" }}</span></li>{{ end }}
+        </ul>
+        {{ end }}
+      </div>
+    </li>
+    {{ end }}
+  </ul>
+</div>
+{{ end }}

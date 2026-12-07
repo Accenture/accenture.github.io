@@ -1,0 +1,219 @@
+/* accenture.github.io: single stylesheet.
+   Brand rules (Refresh brief, section 4):
+   - Graphik (Arial fallback); semibold headings, regular body; left-aligned text
+   - Type scale about 1.5x per step: 16 / 24 / 36 / 54 px; body 16px or larger
+   - White background, black text; purple only for highlights and the primary button, never navigation
+   - Square corners on buttons, banners and images */
+
+:root {
+  --font: Graphik, Arial, Helvetica, sans-serif;
+  --black: #000;
+  --white: #fff;
+  --purple: #a100ff;        /* white text on this: 5.3:1 */
+  --purple-dark: #7500c0;
+  --gray-text: #555;        /* 7.4:1 on white */
+  --gray-line: #d9d9d9;
+  --gray-bg: #f5f5f5;
+  --size-1: 3.375rem;       /* 54px */
+  --size-2: 2.25rem;        /* 36px */
+  --size-3: 1.5rem;         /* 24px */
+  --size-body: 1rem;        /* 16px */
+  --size-small: 0.875rem;
+  --container: 72rem;
+  --measure: 46rem;
+  --gap: 1.5rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--size-body);
+  line-height: 1.6;
+  color: var(--black);
+  background: var(--white);
+  text-align: left;
+}
+
+img { max-width: 100%; height: auto; border-radius: 0; }
+
+h1, h2, h3, h4 {
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 2.5rem 0 1rem;
+}
+h1 { font-size: var(--size-2); margin-top: 0; }
+h2 { font-size: var(--size-3); }
+h3 { font-size: 1.25rem; }
+h4 { font-size: var(--size-body); }
+
+@media (min-width: 640px) {
+  h1 { font-size: var(--size-1); }
+  h2 { font-size: var(--size-2); }
+  h3 { font-size: var(--size-3); }
+}
+
+p, ul, ol, table, pre, blockquote { margin: 0 0 1.25rem; }
+
+a { color: var(--black); text-decoration-color: var(--purple); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { color: var(--purple-dark); }
+a:focus-visible, button:focus-visible, .nav-toggle:focus-visible + label { outline: 3px solid var(--purple); outline-offset: 2px; }
+
+.container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 var(--gap); }
+.prose { max-width: var(--measure); }
+.container.prose { max-width: var(--container); }
+.container.prose > * { max-width: var(--measure); }
+.meta { color: var(--gray-text); font-size: var(--size-small); margin-bottom: 0.25rem; }
+
+.skip-link { position: absolute; left: -999px; top: 0; background: var(--black); color: var(--white); padding: 0.5rem 1rem; z-index: 10; }
+.skip-link:focus { left: 0; }
+
+/* ---------- Header / navigation (black on white; no purple) ---------- */
+.site-header { border-bottom: 1px solid var(--gray-line); background: var(--white); }
+.nav { display: flex; flex-wrap: wrap; align-items: center; min-height: 3.5rem; }
+.nav-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; }
+.nav-list a { display: block; padding: 1rem 0; text-decoration: none; font-size: 0.9375rem; border-bottom: 3px solid transparent; }
+.nav-list a:hover { color: var(--black); border-bottom-color: var(--black); }
+.nav-list a[aria-current="page"] { font-weight: 600; border-bottom-color: var(--black); }
+.nav-toggle { position: absolute; opacity: 0; pointer-events: none; }
+.nav-toggle-label { display: none; }
+
+@media (max-width: 767px) {
+  .nav-toggle-label { display: block; padding: 1rem 0; cursor: pointer; font-weight: 600; }
+  .nav-toggle-label::after { content: " ☰"; }
+  .nav-list { display: none; flex-direction: column; width: 100%; gap: 0; padding-bottom: 0.5rem; }
+  .nav-list a { padding: 0.75rem 0; border-bottom: 1px solid var(--gray-line); }
+  .nav-toggle:checked ~ .nav-list { display: flex; }
+}
+
+/* ---------- Banner (logo is baked into the image) ---------- */
+.banner { background: var(--gray-bg); }
+.banner img { display: block; width: 100%; height: auto; object-fit: cover; object-position: left top; }
+/* Cap banner height on very wide screens; crop from the top-left so the baked-in logo stays visible. */
+.banner-about-hero img { max-height: 560px; }
+.banner-archive-banner img, .banner-other-pages-banner img { max-height: 360px; }
+
+/* ---------- Main ---------- */
+.main { padding: 3rem 0 4rem; }
+
+.archived-notice { margin-bottom: 2.5rem; }
+.archived-notice p {
+  margin: 0;
+  padding: 0.875rem 1rem;
+  border-left: 4px solid var(--purple);
+  background: var(--gray-bg);
+  max-width: var(--measure);
+}
+
+.button {
+  display: inline-block;
+  padding: 0.875rem 1.75rem;
+  background: var(--purple);
+  color: var(--white);
+  font-weight: 600;
+  text-decoration: none;
+  border: 0;
+  border-radius: 0;
+}
+.button:hover, .button:focus-visible { background: var(--purple-dark); color: var(--white); }
+
+/* ---------- Archive landing ---------- */
+.archive-blocks { display: grid; gap: 2rem; margin-top: 2.5rem; }
+.archive-block { border-top: 1px solid var(--black); padding-top: 1.5rem; display: flex; flex-direction: column; }
+.archive-block h2 { margin-top: 0; font-size: var(--size-3); }
+.archive-block p:last-child { margin-top: auto; margin-bottom: 0; }
+@media (min-width: 900px) { .archive-blocks { grid-template-columns: repeat(3, 1fr); } }
+
+/* ---------- Projects ---------- */
+.cards { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; gap: 2rem; }
+@media (min-width: 640px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+.card { border-top: 1px solid var(--black); padding-top: 1.5rem; display: flex; flex-direction: column; }
+.card-logo { height: 5rem; display: flex; align-items: center; margin-bottom: 1rem; }
+.card-logo img { max-height: 5rem; max-width: 14rem; width: auto; }
+.card-title { font-size: var(--size-3); margin: 0 0 0.75rem; }
+.card-links { margin-top: auto; margin-bottom: 0; display: flex; gap: 1.5rem; flex-wrap: wrap; }
+
+/* ---------- Inclusivity table ---------- */
+.table-wrap { overflow-x: auto; margin: 2rem 0; }
+.guidebook { border-collapse: collapse; width: 100%; min-width: 48rem; font-size: 0.9375rem; }
+.guidebook th, .guidebook td { border: 1px solid var(--gray-line); padding: 0.75rem; vertical-align: top; text-align: left; }
+.guidebook thead th { background: var(--black); color: var(--white); font-weight: 600; border-color: var(--black); }
+.guidebook { table-layout: fixed; }
+.guidebook tbody th { font-weight: 600; }
+
+/* ---------- Conferences ---------- */
+.conferences, .authors { list-style: none; padding: 0; margin: 2.5rem 0 0; }
+.conference, .author { display: grid; gap: 1rem 2rem; padding: 2rem 0; border-top: 1px solid var(--gray-line); }
+.conference h2, .author h2 { margin: 0 0 0.25rem; font-size: var(--size-3); }
+.conference-logo img { max-height: 6rem; max-width: 12rem; width: auto; }
+@media (min-width: 640px) {
+  .conference { grid-template-columns: 12rem 1fr; }
+  .author { grid-template-columns: 120px 1fr; }
+}
+
+/* ---------- Authors ---------- */
+.headshot { border-radius: 0; object-fit: cover; background: var(--gray-bg); }
+.headshot-lg { width: 120px; height: 120px; }
+.author-links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+.author-posts { padding-left: 1.25rem; }
+.author-posts li { margin-bottom: 0.25rem; }
+
+/* ---------- Blog list, categories ---------- */
+.tags ul, .post-tags { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.tags { margin: 2rem 0; }
+.tags a, .post-tags a {
+  display: inline-block;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--gray-line);
+  font-size: var(--size-small);
+  text-decoration: none;
+}
+.tags a:hover, .post-tags a:hover { border-color: var(--black); color: var(--black); }
+.tags a[aria-current="page"] { background: var(--black); color: var(--white); border-color: var(--black); }
+.tags .count { color: var(--gray-text); }
+.tags a[aria-current="page"] .count { color: var(--white); }
+
+.post-list { list-style: none; padding: 0; margin: 0; max-width: var(--measure); }
+.post-item { padding: 1.75rem 0; border-top: 1px solid var(--gray-line); }
+.post-item h2 { font-size: var(--size-3); margin: 0.25rem 0 0.75rem; }
+.post-item h2 a { text-decoration: none; }
+.post-item h2 a:hover { text-decoration: underline; text-decoration-color: var(--purple); }
+.post-item .post-tags { margin: 0.75rem 0 0; }
+
+.byline { list-style: none; padding: 0; margin: 0.5rem 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+.byline li { display: flex; align-items: center; gap: 0.5rem; }
+.byline .headshot { width: 40px; height: 40px; }
+
+.pagination { display: flex; justify-content: space-between; align-items: center; gap: 1rem; max-width: var(--measure); margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--black); }
+
+/* ---------- Post ---------- */
+.post-header { margin-bottom: 2.5rem; }
+.post-header h1 { font-size: var(--size-2); }
+.post-header .post-tags { margin-top: 1rem; }
+.post-content img { display: block; margin: 1.5rem auto; }
+.post-content blockquote { margin-left: 0; padding-left: 1rem; border-left: 4px solid var(--gray-line); color: var(--gray-text); }
+.post-content table { border-collapse: collapse; display: block; overflow-x: auto; }
+.post-content th, .post-content td { border: 1px solid var(--gray-line); padding: 0.5rem 0.75rem; text-align: left; }
+.post-content hr { border: 0; border-top: 1px solid var(--gray-line); margin: 2rem 0; }
+
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.875em; background: var(--gray-bg); padding: 0.1em 0.3em; }
+pre { overflow-x: auto; padding: 1rem; background: var(--gray-bg) !important; border: 1px solid var(--gray-line); font-size: 0.875rem; line-height: 1.5; }
+pre code { background: none; padding: 0; font-size: inherit; }
+
+.toc { background: var(--gray-bg); padding: 1rem 1.25rem; margin-bottom: 2rem; }
+.toc-title { font-weight: 600; margin-bottom: 0.5rem; }
+.toc ul { margin: 0; padding-left: 1.25rem; }
+
+.post-nav { display: grid; gap: 1rem; max-width: var(--measure); margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--black); }
+@media (min-width: 640px) { .post-nav { grid-template-columns: 1fr 1fr; } .post-nav-next { grid-column: 2; text-align: right; } }
+.post-nav a { text-decoration: none; }
+.post-nav span { display: block; font-size: var(--size-small); color: var(--gray-text); }
+
+/* ---------- Footer ---------- */
+.site-footer { border-top: 1px solid var(--gray-line); padding: 2rem 0; font-size: var(--size-small); }
+.site-footer p { margin: 0 0 0.5rem; }
+.copyright { color: var(--gray-text); }

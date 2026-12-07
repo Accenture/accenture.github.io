@@ -1,0 +1,16 @@
+{{- /* Bylines for a post, from its `authors` slugs. Links go to /archive/authors/#<slug>. */ -}}
+{{- with .Params.authors }}
+<ul class="byline">
+  {{- range . }}
+    {{- $slug := . }}
+    {{- range where hugo.Data.authors "slug" $slug }}
+  <li>
+    <img class="headshot" src="{{ .photo | default "/img/author/default-user.png" | relURL }}" alt="" width="40" height="40" loading="lazy">
+    <a href="{{ printf "/archive/authors/#%s" $slug | relURL }}">{{ .name }}</a>
+  </li>
+    {{- else }}
+      {{- warnf "post %q: unknown author slug %q (add it to data/authors.yaml)" $.File.Path $slug }}
+    {{- end }}
+  {{- end }}
+</ul>
+{{- end }}

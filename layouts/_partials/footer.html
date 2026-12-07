@@ -1,0 +1,7 @@
+<footer class="site-footer">
+  <div class="container">
+    <p>Browse more of our work or follow along on <a href="{{ site.Params.githubOrg }}" rel="noopener">GitHub</a>. Questions? <a href="{{ site.Params.contactPage | relURL }}">Get in touch</a>.</p>
+    {{- /* The year is set at build time; the deploy workflow also rebuilds every 1 January. */}}
+    <p class="copyright">&copy; {{ now.Year }} Accenture. All Rights Reserved.</p>
+  </div>
+</footer>

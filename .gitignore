@@ -1,4 +1,9 @@
 .DS_Store
-blog/_site
-_site
-.jekyll-cache/
+# Hugo build output and caches
+/public/
+/resources/_gen/
+.hugo_build.lock
+# Design brief and raw image originals (7-25 MB each): never commit
+/Refresh/
+# Local Claude Code settings
+.claude/settings.local.json

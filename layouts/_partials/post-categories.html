@@ -1,0 +1,7 @@
+{{- with .GetTerms "categories" }}
+<ul class="post-tags" aria-label="Categories">
+  {{- range . }}
+  <li><a href="{{ .RelPermalink }}">{{ partial "category-name.html" .Data.Term }}</a></li>
+  {{- end }}
+</ul>
+{{- end }}

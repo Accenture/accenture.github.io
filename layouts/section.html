@@ -1,0 +1,13 @@
+{{- /* Default list template; used by the blog archive (/archive/blog/). */ -}}
+{{ define "main" }}
+<div class="container">
+  <header class="prose">
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+  </header>
+  {{ partial "category-list.html" . }}
+  {{ $paginator := .Paginate .RegularPages.ByDate.Reverse }}
+  {{ partial "post-list.html" $paginator.Pages }}
+  {{ partial "pagination.html" $paginator }}
+</div>
+{{ end }}
